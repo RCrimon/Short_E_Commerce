@@ -1,14 +1,13 @@
 import React, { useState } from 'react'
-import { FaShoppingCart } from "react-icons/fa";
 import { CgProfile } from "react-icons/cg";
-import { MdOutlineCancel } from "react-icons/md";
 
 
 import Login from './Login';
 import { Link } from 'react-router-dom';
+import Shoping from './Shoping';
 
 const Navber = () => {
-  const [showLogin,setShowLogin] = useState(false)
+
   return (
     <>
       <div className="navbar bg-base-100 shadow-sm flex justify-between">
@@ -20,24 +19,14 @@ const Navber = () => {
       </div>
       <div className="flex justify-between w-20">
         <div>
-           <FaShoppingCart className='text-2xl cursor-pointer'/>
+           <Shoping/>
         </div>
-          <Link to='/login'>
-            Log in
+          <Link to='/profile'>
+            <CgProfile className='text-2xl cursor-pointer'/>
           </Link>
       </div>
     </div>
    
-   {/*showLogin && (
-    <div className=' fixed inset-0 z-50 bg-gray-900 flex justify-center items-center '>
-      
-          <Login/>
-      <span className='text-4xl absolute top-32 right-96'>
-        <MdOutlineCancel onClick={()=>setShowLogin(false)} className='cursor-pointer'/>
-        </span>
-      
-    </div>
-   )*/}
     </>
   )
 }
